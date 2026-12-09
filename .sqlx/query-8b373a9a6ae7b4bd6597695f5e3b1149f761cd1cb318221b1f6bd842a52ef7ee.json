@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE channels\n        SET name = $2, description = $3, system_prompt = $4, injection_mode = $5, routing_mode = $6,\n            timeout_ms = $7, enabled = $8, updated_at = now()\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Int4",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8b373a9a6ae7b4bd6597695f5e3b1149f761cd1cb318221b1f6bd842a52ef7ee"
+}

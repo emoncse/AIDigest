@@ -1,0 +1,179 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT p.id, p.name, p.kind, p.base_url, p.api_key_enc, p.api_key_hint, p.enabled,\n               p.last_test_at, p.last_test_ok, p.last_test_latency_ms, p.last_test_message,\n               p.created_at, p.updated_at,\n               (SELECT count(*) FROM channel_routes r WHERE r.provider_id = p.id) AS \"route_count!\"\n        FROM providers p\n        WHERE p.id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "kind",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "kind"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "base_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "base_url"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "api_key_enc",
+        "type_info": "Bytea",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "api_key_enc"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "api_key_hint",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "api_key_hint"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "enabled",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "enabled"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "last_test_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "last_test_at"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "last_test_ok",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "last_test_ok"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "last_test_latency_ms",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "last_test_latency_ms"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "last_test_message",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "last_test_message"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "updated_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "providers",
+            "name": "updated_at"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "route_count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "e6b63e4d88e043646420d0fcf80a04aae56db80d799e290f4259910f1c92b117"
+}

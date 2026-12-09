@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        DELETE FROM channel_routes r\n        WHERE r.channel_id = $1\n          AND NOT EXISTS (\n              SELECT 1\n              FROM UNNEST($2::uuid[], $3::text[]) AS keep(provider_id, model)\n              WHERE keep.provider_id = r.provider_id AND keep.model = r.model\n          )\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b697d894a9c0dafb0e404430d448974c32c2ce67f606f6fc1501e39c6bdb960b"
+}

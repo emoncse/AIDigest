@@ -1,0 +1,18 @@
+# Rust
+/target/
+
+# Frontend
+/web-admin/node_modules/
+/web-admin/dist/
+/web-admin/*.tsbuildinfo
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store

@@ -1,0 +1,285 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--sans);
+  --font-mono: var(--mono);
+  --font-heading: var(--sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* The one accent: links, focus, the active navigation item. */
+  --color-brand: var(--brand);
+  --color-brand-fill: var(--brand-fill);
+
+  /* Status: a fixed scale with reserved meaning. `*-ink` is the text-safe step. */
+  --color-good: var(--status-good);
+  --color-good-ink: var(--status-good-ink);
+  --color-warning: var(--status-warning);
+  --color-warning-ink: var(--status-warning-ink);
+  --color-serious: var(--status-serious);
+  --color-serious-ink: var(--status-serious-ink);
+  --color-critical: var(--status-critical);
+  --color-critical-ink: var(--status-critical-ink);
+
+  /* Data colours: eight categorical slots in a fixed order, a neutral for
+     "other", and a one-hue pair for ordered series (p50 below p95). */
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+  --color-series-5: var(--series-5);
+  --color-series-6: var(--series-6);
+  --color-series-7: var(--series-7);
+  --color-series-8: var(--series-8);
+  --color-series-other: var(--series-other);
+  --color-ordinal-low: var(--ordinal-low);
+  --color-ordinal-high: var(--ordinal-high);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
+
+  --color-chart-1: var(--series-1);
+  --color-chart-2: var(--series-2);
+  --color-chart-3: var(--series-3);
+  --color-chart-4: var(--series-4);
+  --color-chart-5: var(--series-5);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --animate-pulse-dot: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+/* Light theme. The dashboard is dark-first; this is the selected (not
+   inverted) light counterpart, with its own data-colour steps. */
+:root {
+  --radius: 0.5rem;
+  /* Declared here as well as in @theme so that scripts (the code editor, the
+     charts) can read them: Tailwind only emits the theme variables it uses. */
+  --sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --background: oklch(0.985 0.002 260);
+  --foreground: oklch(0.2 0.008 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.008 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.008 260);
+  --primary: oklch(0.23 0.008 260);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.955 0.003 260);
+  --secondary-foreground: oklch(0.23 0.008 260);
+  --muted: oklch(0.96 0.003 260);
+  --muted-foreground: oklch(0.52 0.012 260);
+  --accent: oklch(0.955 0.003 260);
+  --accent-foreground: oklch(0.23 0.008 260);
+  --destructive: oklch(0.55 0.21 26);
+  --border: oklch(0.915 0.004 260);
+  --input: oklch(0.89 0.005 260);
+  --ring: oklch(0.6 0.16 255);
+
+  --sidebar: oklch(0.975 0.002 260);
+  --sidebar-foreground: oklch(0.2 0.008 260);
+  --sidebar-primary: oklch(0.23 0.008 260);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.94 0.004 260);
+  --sidebar-accent-foreground: oklch(0.2 0.008 260);
+  --sidebar-border: oklch(0.915 0.004 260);
+  --sidebar-ring: oklch(0.6 0.16 255);
+
+  --brand: #1b64be;
+  --brand-fill: #257de0;
+
+  --status-good: #0aac23;
+  --status-good-ink: #006c10;
+  --status-warning: #fbb315;
+  --status-warning-ink: #8a5800;
+  --status-serious: #f18a59;
+  --status-serious-ink: #a8420c;
+  --status-critical: #dc3c3d;
+  --status-critical-ink: #c22a2b;
+
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --series-other: #8b9097;
+  --ordinal-low: #6aabf1;
+  --ordinal-high: #1757ac;
+  --chart-grid: #e7e8ea;
+  --chart-axis: #c2c4c8;
+
+  --code-added: oklch(0.93 0.07 150);
+  --code-added-strong: oklch(0.85 0.12 150);
+  --code-removed: oklch(0.94 0.045 25);
+  --code-removed-strong: oklch(0.87 0.09 25);
+
+  --syntax-property: #1b64be;
+  --syntax-string: #1a7f37;
+  --syntax-number: #9a5b00;
+  --syntax-keyword: #6f42c1;
+  --syntax-tag: #b3480f;
+}
+
+.dark {
+  --background: oklch(0.16 0.006 260);
+  --foreground: oklch(0.95 0.004 260);
+  --card: oklch(0.2 0.007 260);
+  --card-foreground: oklch(0.95 0.004 260);
+  --popover: oklch(0.215 0.007 260);
+  --popover-foreground: oklch(0.95 0.004 260);
+  --primary: oklch(0.93 0.004 260);
+  --primary-foreground: oklch(0.2 0.007 260);
+  --secondary: oklch(0.26 0.008 260);
+  --secondary-foreground: oklch(0.95 0.004 260);
+  --muted: oklch(0.25 0.008 260);
+  --muted-foreground: oklch(0.72 0.012 260);
+  --accent: oklch(0.27 0.008 260);
+  --accent-foreground: oklch(0.95 0.004 260);
+  --destructive: oklch(0.7 0.19 22);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.62 0.16 255);
+
+  --sidebar: oklch(0.145 0.005 260);
+  --sidebar-foreground: oklch(0.95 0.004 260);
+  --sidebar-primary: oklch(0.93 0.004 260);
+  --sidebar-primary-foreground: oklch(0.2 0.007 260);
+  --sidebar-accent: oklch(0.23 0.008 260);
+  --sidebar-accent-foreground: oklch(0.95 0.004 260);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.62 0.16 255);
+
+  --brand: #5b9df0;
+  --brand-fill: #338ced;
+
+  --status-good: #0aac23;
+  --status-good-ink: #53c556;
+  --status-warning: #fbb315;
+  --status-warning-ink: #fbb315;
+  --status-serious: #f18a59;
+  --status-serious-ink: #f18a59;
+  --status-critical: #dc3c3d;
+  --status-critical-ink: #ff6b6c;
+
+  /* Same eight hues, stepped for the dark surface; validated against --card. */
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  --series-other: #6b7078;
+  --ordinal-low: #2370cd;
+  --ordinal-high: #84b9f3;
+  --chart-grid: #26292d;
+  --chart-axis: #474b50;
+
+  --code-added: oklch(0.32 0.07 150);
+  --code-added-strong: oklch(0.42 0.11 150);
+  --code-removed: oklch(0.3 0.07 22);
+  --code-removed-strong: oklch(0.42 0.12 22);
+
+  --syntax-property: #7fb0f5;
+  --syntax-string: #8fd19e;
+  --syntax-number: #e5b567;
+  --syntax-keyword: #c59bf5;
+  --syntax-tag: #f29e74;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--foreground) 18%, transparent) transparent;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  ::selection {
+    background-color: color-mix(in oklch, var(--brand-fill) 35%, transparent);
+  }
+  code,
+  kbd,
+  pre,
+  samp {
+    @apply font-mono;
+  }
+}
+
+@layer components {
+  /* Recharts draws focus outlines on its SVG layers; the tooltip and the
+     table view are the accessible route, so the plot itself stays quiet. */
+  .recharts-wrapper,
+  .recharts-surface,
+  .recharts-layer {
+    outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

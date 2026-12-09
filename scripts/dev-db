@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# (Re)creates the development database, aidigest_dev, on the local PostgreSQL
+# server and applies every migration to it.
+#
+# Compile-time query checks and the integration tests use this database: see
+# DATABASE_URL in .env.example. It is disposable: running this again drops it.
+# psql connects as you, so you need a role that may create databases, made
+# once with:
+#
+#   sudo -u postgres createuser --createdb "$USER"
+#
+# The gateway itself never needs this script: it applies its own migrations at
+# startup.
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+database="aidigest_dev"
+
+run_psql() {
+    psql --no-psqlrc --quiet --set ON_ERROR_STOP=1 "$@"
+}
+
+run_psql --dbname postgres \
+    --command "DROP DATABASE IF EXISTS ${database} WITH (FORCE)" \
+    --command "CREATE DATABASE ${database}"
+
+for migration in "$root"/migrations/*.sql; do
+    run_psql --dbname "$database" --file "$migration"
+    echo "applied $(basename "$migration")" >&2
+done

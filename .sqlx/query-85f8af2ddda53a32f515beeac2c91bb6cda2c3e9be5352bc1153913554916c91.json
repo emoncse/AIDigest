@@ -1,0 +1,87 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT provider_id, provider_name, provider_kind,\n               count(*) AS \"requests!\",\n               count(*) FILTER (WHERE status_code >= 400 AND status_code <> 499) AS \"errors!\",\n               coalesce(sum(total_tokens), 0)::bigint AS \"tokens!\",\n               avg(latency_ms)::float8 AS avg_latency_ms,\n               percentile_cont(0.95) WITHIN GROUP (ORDER BY latency_ms) AS p95_latency_ms\n        FROM gateway_logs\n        WHERE created_at >= $1\n        GROUP BY provider_id, provider_name, provider_kind\n        ORDER BY count(*) DESC, provider_name\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "provider_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "provider_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "provider_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "provider_name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "provider_kind",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "provider_kind"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "requests!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "errors!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "tokens!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "avg_latency_ms",
+        "type_info": "Float8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "p95_latency_ms",
+        "type_info": "Float8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "85f8af2ddda53a32f515beeac2c91bb6cda2c3e9be5352bc1153913554916c91"
+}

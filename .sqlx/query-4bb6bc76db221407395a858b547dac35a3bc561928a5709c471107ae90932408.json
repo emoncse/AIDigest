@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        UPDATE providers\n        SET name = $2,\n            kind = $3,\n            base_url = $4,\n            enabled = $5,\n            api_key_enc = COALESCE($6, api_key_enc),\n            api_key_hint = COALESCE($7, api_key_hint),\n            updated_at = now()\n        WHERE id = $1\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Bool",
+        "Bytea",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4bb6bc76db221407395a858b547dac35a3bc561928a5709c471107ae90932408"
+}

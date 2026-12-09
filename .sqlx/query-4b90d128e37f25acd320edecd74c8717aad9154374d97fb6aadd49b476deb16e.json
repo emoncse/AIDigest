@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO channel_routes (id, channel_id, provider_id, model, priority, weight, enabled)\n        SELECT t.id, $1, t.provider_id, t.model, t.priority, t.weight, t.enabled\n        FROM UNNEST($2::uuid[], $3::uuid[], $4::text[], $5::int4[], $6::int4[], $7::bool[])\n             AS t(id, provider_id, model, priority, weight, enabled)\n        ON CONFLICT (channel_id, provider_id, model)\n        DO UPDATE SET priority = EXCLUDED.priority, weight = EXCLUDED.weight, enabled = EXCLUDED.enabled\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray",
+        "UuidArray",
+        "TextArray",
+        "Int4Array",
+        "Int4Array",
+        "BoolArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4b90d128e37f25acd320edecd74c8717aad9154374d97fb6aadd49b476deb16e"
+}

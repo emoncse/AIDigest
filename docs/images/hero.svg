@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">AIDigest</title>
+  <desc id="hero-desc">AIDigest is one OpenAI-compatible endpoint in front of every AI provider: applications call AIDigest, which routes each request to OpenAI, Anthropic, Google Gemini, OpenRouter, OmniRouter or any OpenAI-compatible server.</desc>
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity="0.055"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.71" cy="0.5" r="0.42">
+      <stop offset="0" stop-color="#5b9df0" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#5b9df0" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="card"><rect width="1280" height="400" rx="24"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1280" height="400" fill="#0c0d10"/>
+    <rect width="1280" height="400" fill="url(#dots)"/>
+    <rect width="1280" height="400" fill="url(#glow)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1279" height="399" rx="23.5" fill="none" stroke="#ffffff" stroke-opacity="0.09"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif">
+    <!-- The dashboard's mark, scaled up -->
+    <g transform="translate(72 74) scale(2.25)">
+      <rect width="32" height="32" rx="8" fill="#16181d" stroke="#ffffff" stroke-opacity="0.12" stroke-width="0.5"/>
+      <path d="M8 9.5h4.5c3.6 0 4.9 6.5 8.5 6.5M8 16h13M8 22.5h4.5c3.6 0 4.9-6.5 8.5-6.5" fill="none" stroke="#5b9df0" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="23.5" cy="16" r="2.6" fill="#ffffff"/>
+    </g>
+    <text x="70" y="214" font-size="64" font-weight="700" letter-spacing="-1.5" fill="#f5f6f8">AIDigest</text>
+    <text x="72" y="256" font-size="22" fill="#a6adbb">One OpenAI-compatible endpoint</text>
+    <text x="72" y="286" font-size="22" fill="#a6adbb">in front of every AI provider.</text>
+
+    <g font-size="14" fill="#cfd5df" text-anchor="middle">
+      <rect x="72" y="314" width="86" height="32" rx="16" fill="#16181d" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="115" y="335">Routing</text>
+      <rect x="168" y="314" width="92" height="32" rx="16" fill="#16181d" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="214" y="335">Failover</text>
+      <rect x="270" y="314" width="146" height="32" rx="16" fill="#16181d" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="343" y="335">Prompt injection</text>
+      <rect x="426" y="314" width="96" height="32" rx="16" fill="#16181d" stroke="#ffffff" stroke-opacity="0.1"/>
+      <text x="474" y="335">Audit log</text>
+    </g>
+
+    <!-- Applications, the gateway, the providers -->
+    <g fill="none" stroke="#5b9df0" stroke-width="1.6" stroke-opacity="0.65">
+      <path d="M760 140 C800 140 800 200 840 200"/>
+      <path d="M760 200 L840 200"/>
+      <path d="M760 260 C800 260 800 200 840 200"/>
+      <path d="M990 200 C1023 200 1023 95 1056 95"/>
+      <path d="M990 200 C1023 200 1023 137 1056 137"/>
+      <path d="M990 200 C1023 200 1023 179 1056 179"/>
+      <path d="M990 200 C1023 200 1023 221 1056 221"/>
+      <path d="M990 200 C1023 200 1023 263 1056 263"/>
+      <path d="M990 200 C1023 200 1023 305 1056 305"/>
+    </g>
+
+    <text x="700" y="106" font-size="12" font-weight="600" letter-spacing="1.6" fill="#7d8696" text-anchor="middle">YOUR APPS</text>
+    <g font-size="14" fill="#e6e8ec" text-anchor="middle">
+      <rect x="640" y="122" width="120" height="36" rx="10" fill="#16181d" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="700" y="145">Web app</text>
+      <rect x="640" y="182" width="120" height="36" rx="10" fill="#16181d" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="700" y="205">Backend</text>
+      <rect x="640" y="242" width="120" height="36" rx="10" fill="#16181d" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="700" y="265">OpenAI SDK</text>
+    </g>
+
+    <rect x="840" y="156" width="150" height="88" rx="14" fill="#121a2b" stroke="#5b9df0" stroke-width="1.5"/>
+    <text x="915" y="194" font-size="18" font-weight="700" fill="#f5f6f8" text-anchor="middle">AIDigest</text>
+    <text x="915" y="219" font-size="14" fill="#8fb8f5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">/v1</text>
+
+    <text x="1136" y="66" font-size="12" font-weight="600" letter-spacing="1.6" fill="#7d8696" text-anchor="middle">PROVIDERS</text>
+    <g font-size="13" fill="#e6e8ec" text-anchor="middle">
+      <rect x="1056" y="80" width="160" height="30" rx="9" fill="#16181d" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="1136" y="100">OpenAI</text>
+      <rect x="1056" y="122" width="160" height="30" rx="9" fill="#16181d" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="1136" y="142">Anthropic</text>
+      <rect x="1056" y="164" width="160" height="30" rx="9" fill="#16181d" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="1136" y="184">Google Gemini</text>
+      <rect x="1056" y="206" width="160" height="30" rx="9" fill="#16181d" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="1136" y="226">OpenRouter</text>
+      <rect x="1056" y="248" width="160" height="30" rx="9" fill="#16181d" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="1136" y="268">OmniRouter</text>
+      <rect x="1056" y="290" width="160" height="30" rx="9" fill="#16181d" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="1136" y="310">OpenAI-compatible</text>
+    </g>
+
+    <g fill="#5b9df0">
+      <circle cx="760" cy="140" r="3"/><circle cx="760" cy="200" r="3"/><circle cx="760" cy="260" r="3"/>
+      <circle cx="840" cy="200" r="3.5"/><circle cx="990" cy="200" r="3.5"/>
+      <circle cx="1056" cy="95" r="3"/><circle cx="1056" cy="137" r="3"/><circle cx="1056" cy="179" r="3"/>
+      <circle cx="1056" cy="221" r="3"/><circle cx="1056" cy="263" r="3"/><circle cx="1056" cy="305" r="3"/>
+    </g>
+  </g>
+</svg>

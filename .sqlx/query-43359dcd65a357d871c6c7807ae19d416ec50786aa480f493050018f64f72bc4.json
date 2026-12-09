@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT count(*) AS \"count!\"\n        FROM (\n            SELECT 1 AS one\n            FROM gateway_logs\n            WHERE ($1::uuid IS NULL OR channel_id = $1)\n              AND ($2::uuid IS NULL OR provider_id = $2)\n              AND ($3::text IS NULL OR source = $3)\n              AND ($4::text IS NULL\n                   OR ($4 = 'ok' AND status_code < 400)\n                   OR ($4 = 'error' AND status_code >= 400 AND status_code <> 499)\n                   OR ($4 = 'cancelled' AND status_code = 499)\n                   OR ($4 = 'failover' AND attempt_count > 1))\n              AND ($5::timestamptz IS NULL OR created_at >= $5)\n              AND ($6::timestamptz IS NULL OR created_at < $6)\n              AND ($7::text IS NULL\n                   OR request_preview ILIKE $7 OR response_preview ILIKE $7 OR error_message ILIKE $7\n                   OR model_requested ILIKE $7 OR model_used ILIKE $7\n                   OR channel_name ILIKE $7 OR provider_name ILIKE $7)\n              AND ($8::uuid IS NULL OR id = $8)\n            LIMIT $9\n        ) AS capped\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Timestamptz",
+        "Timestamptz",
+        "Text",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "43359dcd65a357d871c6c7807ae19d416ec50786aa480f493050018f64f72bc4"
+}

@@ -1,0 +1,46 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO gateway_logs (\n            id, created_at, source, channel_id, channel_name, routing_mode,\n            provider_id, provider_name, provider_kind, model_requested, model_used,\n            stream, status_code, error_kind, error_message, finish_reason,\n            attempt_count, attempts, injection_mode, injected_prompt,\n            request_preview, response_preview, request_body, upstream_body, response_body,\n            ttft_ms, latency_ms, overhead_us, prompt_tokens, completion_tokens, total_tokens,\n            client_ip, user_agent\n        )\n        SELECT\n            t.id, t.created_at, t.source, t.channel_id, t.channel_name, t.routing_mode,\n            t.provider_id, t.provider_name, t.provider_kind, t.model_requested, t.model_used,\n            t.stream, t.status_code, t.error_kind, t.error_message, t.finish_reason,\n            t.attempt_count, t.attempts::jsonb, t.injection_mode, t.injected_prompt,\n            t.request_preview, t.response_preview,\n            t.request_body::jsonb, t.upstream_body::jsonb, t.response_body::jsonb,\n            t.ttft_ms, t.latency_ms, t.overhead_us, t.prompt_tokens, t.completion_tokens, t.total_tokens,\n            t.client_ip, t.user_agent\n        FROM UNNEST(\n            $1::uuid[], $2::timestamptz[], $3::text[], $4::uuid[], $5::text[], $6::text[],\n            $7::uuid[], $8::text[], $9::text[], $10::text[], $11::text[],\n            $12::bool[], $13::int4[], $14::text[], $15::text[], $16::text[],\n            $17::int4[], $18::text[], $19::text[], $20::text[],\n            $21::text[], $22::text[], $23::text[], $24::text[], $25::text[],\n            $26::int4[], $27::int4[], $28::int4[], $29::int4[], $30::int4[], $31::int4[],\n            $32::text[], $33::text[]\n        ) AS t(\n            id, created_at, source, channel_id, channel_name, routing_mode,\n            provider_id, provider_name, provider_kind, model_requested, model_used,\n            stream, status_code, error_kind, error_message, finish_reason,\n            attempt_count, attempts, injection_mode, injected_prompt,\n            request_preview, response_preview, request_body, upstream_body, response_body,\n            ttft_ms, latency_ms, overhead_us, prompt_tokens, completion_tokens, total_tokens,\n            client_ip, user_agent\n        )\n        ON CONFLICT (id) DO NOTHING\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray",
+        "TimestamptzArray",
+        "TextArray",
+        "UuidArray",
+        "TextArray",
+        "TextArray",
+        "UuidArray",
+        "TextArray",
+        "TextArray",
+        "TextArray",
+        "TextArray",
+        "BoolArray",
+        "Int4Array",
+        "TextArray",
+        "TextArray",
+        "TextArray",
+        "Int4Array",
+        "TextArray",
+        "TextArray",
+        "TextArray",
+        "TextArray",
+        "TextArray",
+        "TextArray",
+        "TextArray",
+        "TextArray",
+        "Int4Array",
+        "Int4Array",
+        "Int4Array",
+        "Int4Array",
+        "Int4Array",
+        "Int4Array",
+        "TextArray",
+        "TextArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b3ec8261e9e24b8c162b301f220d6e968766ea9b895cfc23217190e308265a9a"
+}

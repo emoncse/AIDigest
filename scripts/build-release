@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Builds the gateway for installation: target/release/aidigest, one binary with
+# the dashboard inside. Then `sudo deploy/install.sh` installs it.
+#
+# Needs Rust (rustup reads the version from rust-toolchain.toml), a C compiler,
+# Node 24 and pnpm 10. No database: queries are checked against .sqlx/.
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$root"
+
+# The dashboard first: the release build embeds web-admin/dist as it compiles.
+pnpm --dir web-admin install --frozen-lockfile
+pnpm --dir web-admin build
+SQLX_OFFLINE=true cargo build --release --locked --package gateway-server --bin aidigest
+
+echo "built $root/target/release/aidigest" >&2

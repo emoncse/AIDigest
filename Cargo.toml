@@ -1,0 +1,102 @@
+[workspace]
+resolver = "3"
+members = ["crates/gateway-core", "crates/gateway-server"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[workspace.dependencies]
+gateway-core = { path = "crates/gateway-core" }
+
+# --- async runtime, HTTP server ---------------------------------------------
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "http2", "json", "query", "tokio"] }
+hyper = { version = "1.13", features = ["http1", "http2", "server"] }
+hyper-util = { version = "0.1.21", features = ["http1", "http2", "server-auto", "server-graceful", "service", "tokio"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.7", features = ["catch-panic", "compression-br", "compression-gzip", "cors", "limit", "set-header", "trace"] }
+http = "1.6"
+http-body = "1.1"
+http-body-util = "0.1"
+bytes = "1.12"
+
+# --- TLS: one provider (aws-lc-rs) for the listener, upstream calls and Postgres.
+# It is rustls's default and negotiates hybrid post-quantum key exchange
+# (X25519MLKEM768) with peers that offer it; the ring provider cannot.
+rustls = { version = "0.23.48", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std", "tls12", "logging"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["aws_lc_rs", "tls12", "logging"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "http2", "stream"] }
+
+# --- persistence -------------------------------------------------------------
+sqlx = { version = "0.9", default-features = false, features = [
+    "runtime-tokio",
+    "tls-rustls-aws-lc-rs",
+    "postgres",
+    "macros",
+    "migrate",
+    "uuid",
+    "chrono",
+    "json",
+] }
+
+# --- state, crypto -----------------------------------------------------------
+arc-swap = "1.9"
+dashmap = "6.2"
+parking_lot = "0.13"
+aes-gcm = "0.11"
+sha2 = "0.11"
+hmac = "0.13"
+subtle = "2.6"
+getrandom = "0.4"
+zeroize = "1.9"
+base64 = "0.23"
+hex = "0.4"
+
+# --- data --------------------------------------------------------------------
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.29", features = ["v7", "serde"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+url = "2.5"
+memchr = "2.8"
+
+# --- errors, diagnostics, packaging -----------------------------------------
+thiserror = "2.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+dotenvy = "0.15"
+rust-embed = { version = "8.14", features = ["mime-guess"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+# Request paths must never panic: these make that a build failure rather than a
+# review convention. Tests are exempted in clippy.toml.
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+
+[profile.dev]
+debug = "line-tables-only"
+
+# The sqlx macros talk to Postgres (or parse .sqlx/) at compile time; optimising
+# them makes every incremental build noticeably faster.
+[profile.dev.package.sqlx-macros]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

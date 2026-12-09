@@ -1,0 +1,125 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id, created_at, channel_name, provider_name, model_used, status_code,\n               error_kind, error_message, attempt_count\n        FROM gateway_logs\n        WHERE (status_code >= 400 OR attempt_count > 1)\n          AND created_at >= $1\n        ORDER BY created_at DESC\n        LIMIT $2\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "channel_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "channel_name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "provider_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "provider_name"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "model_used",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "model_used"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "status_code",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "status_code"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "error_kind",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "error_kind"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "error_message",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "error_message"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "attempt_count",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "attempt_count"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "dc564f304b9c567f04daa0415d8f4e00a9c07d14c1dc84dfcef66cb593d01112"
+}

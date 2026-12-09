@@ -1,0 +1,325 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id, created_at, source, channel_id, channel_name, routing_mode,\n               provider_id, provider_name, provider_kind, model_requested, model_used,\n               stream, status_code, error_kind, error_message, finish_reason, attempt_count,\n               request_preview, response_preview, ttft_ms, latency_ms, overhead_us,\n               prompt_tokens, completion_tokens, total_tokens\n        FROM gateway_logs\n        WHERE ($1::uuid IS NULL OR channel_id = $1)\n          AND ($2::uuid IS NULL OR provider_id = $2)\n          AND ($3::text IS NULL OR source = $3)\n          AND ($4::text IS NULL\n               OR ($4 = 'ok' AND status_code < 400)\n               OR ($4 = 'error' AND status_code >= 400 AND status_code <> 499)\n               OR ($4 = 'cancelled' AND status_code = 499)\n               OR ($4 = 'failover' AND attempt_count > 1))\n          AND ($5::timestamptz IS NULL OR created_at >= $5)\n          AND ($6::timestamptz IS NULL OR created_at < $6)\n          AND ($7::text IS NULL\n               OR request_preview ILIKE $7 OR response_preview ILIKE $7 OR error_message ILIKE $7\n               OR model_requested ILIKE $7 OR model_used ILIKE $7\n               OR channel_name ILIKE $7 OR provider_name ILIKE $7)\n          AND ($8::uuid IS NULL OR id = $8)\n        ORDER BY created_at DESC, id DESC\n        LIMIT $9 OFFSET $10\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "source",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "source"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "channel_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "channel_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "channel_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "channel_name"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "routing_mode",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "routing_mode"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "provider_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "provider_id"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "provider_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "provider_name"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "provider_kind",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "provider_kind"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "model_requested",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "model_requested"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "model_used",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "model_used"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "stream",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "stream"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "status_code",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "status_code"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "error_kind",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "error_kind"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "error_message",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "error_message"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "finish_reason",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "finish_reason"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "attempt_count",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "attempt_count"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "request_preview",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "request_preview"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "response_preview",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "response_preview"
+          }
+        }
+      },
+      {
+        "ordinal": 19,
+        "name": "ttft_ms",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "ttft_ms"
+          }
+        }
+      },
+      {
+        "ordinal": 20,
+        "name": "latency_ms",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "latency_ms"
+          }
+        }
+      },
+      {
+        "ordinal": 21,
+        "name": "overhead_us",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "overhead_us"
+          }
+        }
+      },
+      {
+        "ordinal": 22,
+        "name": "prompt_tokens",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "prompt_tokens"
+          }
+        }
+      },
+      {
+        "ordinal": 23,
+        "name": "completion_tokens",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "completion_tokens"
+          }
+        }
+      },
+      {
+        "ordinal": 24,
+        "name": "total_tokens",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "gateway_logs",
+            "name": "total_tokens"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Timestamptz",
+        "Timestamptz",
+        "Text",
+        "Uuid",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "f492dfe4c7d0764ab98c47950d4e7272988da75d7a8b494fea4270ccded4b501"
+}
