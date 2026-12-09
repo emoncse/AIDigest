@@ -34,7 +34,8 @@ if ! getent passwd aidigest >/dev/null; then
 fi
 
 # Settings, with new secrets, on the first installation. systemd reads the file
-# as root, so it stays readable by root only.
+# as root, so it stays readable by root only. The secrets are printed as soon as
+# they exist, so they reach the console even if a later step fails.
 install -d -m 0700 "$(dirname "$env_file")"
 if [ ! -e "$env_file" ]; then
     master_key=$(head -c 32 /dev/urandom | base64)
@@ -46,7 +47,8 @@ if [ ! -e "$env_file" ]; then
             "$root/deploy/aidigest.env" >"$env_file.new"
     )
     mv "$env_file.new" "$env_file"
-    echo "created $env_file with a new MASTER_KEY and ADMIN_TOKEN"
+    printf 'created %s with new secrets:\n  ADMIN_TOKEN=%s\n  MASTER_KEY=%s\n' \
+        "$env_file" "$admin_token" "$master_key"
     created_settings=yes
 fi
 
@@ -92,7 +94,8 @@ EOF
 if [ "${created_settings:-}" = yes ]; then
     cat <<EOF
 
-Back up $env_file: without its MASTER_KEY, the provider keys
-stored in the database cannot be decrypted.
+Sign in to the dashboard with the ADMIN_TOKEN printed above. Back up the
+MASTER_KEY, or all of $env_file: without it, the provider
+keys stored in the database cannot be decrypted.
 EOF
 fi

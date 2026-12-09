@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# (Re)creates the development database, aidigest_dev, on the local PostgreSQL
-# server and applies every migration to it.
+# Sets up development: the .env that `cargo run` and the tests read, and the
+# development database, aidigest_dev, on the local PostgreSQL server. Run it
+# once to start, and again whenever you want a fresh database: every run drops
+# aidigest_dev and applies every migration to a new one.
 #
-# Compile-time query checks and the integration tests use this database: see
-# DATABASE_URL in .env.example. It is disposable: running this again drops it.
-# psql connects as you, so you need a role that may create databases, made
-# once with:
-#
-#   sudo -u postgres createuser --createdb "$USER"
+# Only when needed, it also
+#   - writes .env from .env.example and fills in an empty MASTER_KEY or
+#     ADMIN_TOKEN with a new random value, which it prints;
+#   - creates your PostgreSQL role, allowed to create databases, as
+#     `sudo -u postgres createuser --createdb "$USER"` would (asks for sudo).
 #
 # The gateway itself never needs this script: it applies its own migrations at
 # startup.
@@ -15,12 +16,46 @@ set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 database="aidigest_dev"
+env_file="$root/.env"
 
 run_psql() {
     psql --no-psqlrc --quiet --set ON_ERROR_STOP=1 "$@"
 }
 
+# Sets NAME=value in .env where NAME has no value yet, and prints it.
+fill_in() {
+    grep -qx "$1=" "$env_file" || return 0
+    sed -i "s|^$1=\$|$1=$2|" "$env_file"
+    echo "  $1=$2" >&2
+}
+
+# .env, readable by you only: it holds secrets.
+if [[ ! -e $env_file ]]; then
+    (umask 077 && cp "$root/.env.example" "$env_file")
+    echo "created .env from .env.example" >&2
+fi
+if grep -qx -e 'ADMIN_TOKEN=' -e 'MASTER_KEY=' "$env_file"; then
+    echo "new secrets in .env:" >&2
+    fill_in ADMIN_TOKEN "$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+    fill_in MASTER_KEY "$(head -c 32 /dev/urandom | base64)"
+fi
+
+# The local server, and a role on it for you that may create databases.
+if ! pg_isready --quiet; then
+    echo "dev-db: no PostgreSQL server answers on this machine (sudo apt install postgresql)" >&2
+    exit 1
+fi
+if ! error="$(run_psql --dbname postgres --command 'SELECT 1' 2>&1 >/dev/null)"; then
+    user="$(id -un)"
+    echo "creating PostgreSQL role $user, allowed to create databases (sudo)" >&2
+    if ! sudo -u postgres createuser --createdb "$user"; then
+        echo "$error" >&2
+        exit 1
+    fi
+fi
+
 run_psql --dbname postgres \
+    --command "SET client_min_messages = warning" \
     --command "DROP DATABASE IF EXISTS ${database} WITH (FORCE)" \
     --command "CREATE DATABASE ${database}"
 

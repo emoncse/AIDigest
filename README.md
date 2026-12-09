@@ -111,7 +111,7 @@ sudo deploy/install.sh     # installs it as the aidigest service and starts it
 | Step | |
 | --- | --- |
 | Service user | Creates the system user `aidigest`: no home, no login shell, no password. |
-| Settings | Writes `/etc/aidigest/aidigest.env` from [`deploy/aidigest.env`](deploy/aidigest.env), with a new `MASTER_KEY` and `ADMIN_TOKEN`, readable by root only. Only when the file does not exist yet. |
+| Settings | Writes `/etc/aidigest/aidigest.env` from [`deploy/aidigest.env`](deploy/aidigest.env), readable by root only, with a new random `MASTER_KEY` and `ADMIN_TOKEN`, and prints both. Only when the file does not exist yet. |
 | Database | While the settings point at the local server: creates the PostgreSQL role and database `aidigest`, owned by that role. The service connects through the Unix socket, without a password. |
 | Service | Installs `/usr/local/bin/aidigest` and `/etc/systemd/system/aidigest.service`, enables the service at boot and (re)starts it, waiting until it listens. If it does not start, the installer prints its log. |
 
@@ -120,10 +120,11 @@ Run it again to upgrade: it replaces the binary and the unit, keeps the settings
 </details>
 
 > [!IMPORTANT]
-> Back up `/etc/aidigest/aidigest.env`. Without its `MASTER_KEY`, the provider keys stored in the database
-> cannot be decrypted.
+> Keep a copy of the `MASTER_KEY` the installer prints, or back up all of `/etc/aidigest/aidigest.env`.
+> Without it, the provider keys stored in the database cannot be decrypted.
 
-**3. Sign in.** Open <http://127.0.0.1:8787> and sign in with the admin token, which this prints:
+**3. Sign in.** Open <http://127.0.0.1:8787> and sign in with the `ADMIN_TOKEN` the installer printed. To see
+it again:
 
 ```sh
 sudo grep ^ADMIN_TOKEN= /etc/aidigest/aidigest.env
@@ -609,18 +610,20 @@ sudo userdel aidigest
 ## Development
 
 Development takes the tools the build needs, plus a local PostgreSQL 16 or later for the compile-time query
-checks and the tests. Once, let your account create databases, and write a `.env`:
+checks and the tests. One script sets up the rest:
 
 ```sh
-sudo -u postgres createuser --createdb "$USER"
-cp .env.example .env                    # then fill in MASTER_KEY and ADMIN_TOKEN
+scripts/dev-db                          # .env, your PostgreSQL role, and a fresh aidigest_dev
 ```
+
+On its first run it writes `.env` from `.env.example` with a new random `MASTER_KEY` and `ADMIN_TOKEN`, which
+it prints, and creates your PostgreSQL role, allowed to create databases (it asks for your sudo password).
+Every run recreates `aidigest_dev`, the database `DATABASE_URL` names, and applies the migrations, which is
+why that `.env` sets `RUN_MIGRATIONS=false` for the gateway.
 
 Then:
 
 ```sh
-scripts/dev-db                          # recreates aidigest_dev, applies the migrations
-
 cargo build
 cargo clippy --workspace --all-targets -- -D warnings
 cargo fmt --all
